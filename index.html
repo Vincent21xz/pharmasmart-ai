@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmaSmart AI</title>
+<style>
+:root{--bg:#081321;--panel:#111f30;--line:#24364b;--text:#edf5ff;--muted:#9aadc2;--green:#32d6a0;--blue:#55a8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:#081321f2;z-index:5}
+.logo{font-size:21px;font-weight:800}.logo span{color:var(--green)}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:700}
+.lang{background:#20334a;color:white}
+main{max-width:1150px;margin:auto;padding:35px 20px}
+.hero{padding:35px 0}
+.tag{color:var(--green);font-size:13px;font-weight:bold;letter-spacing:2px}
+h1{font-size:clamp(30px,5vw,49px);margin:14px 0}
+h1 span{color:var(--green)}
+p{color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:25px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.metric{font-size:29px;font-weight:bold;margin:12px 0}
+.section-title{margin:38px 0 16px;font-size:22px}
+.agents{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.agent-icon{font-size:27px}
+.agent h3{margin:12px 0 5px}
+.status{color:var(--green);font-size:12px}
+.chat{max-width:750px}
+.chatbox{background:#091725;border:1px solid var(--line);padding:16px;border-radius:12px;min-height:110px;margin:12px 0}
+.chatrow{display:flex;gap:8px}
+input{min-width:0;flex:1;background:#091725;border:1px solid var(--line);border-radius:10px;padding:13px;color:white}
+.primary{background:var(--green);color:#06251c}
+.secondary{background:#20334a;color:white}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.grid,.agents{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid,.agents{grid-template-columns:1fr}header{padding:14px}.panel{padding:16px}.chatrow{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">PharmaSmart <span>AI</span></div>
+ <button class="lang" onclick="toggleLang()" id="langBtn">فارسی</button>
+</header>
+<main>
+<section class="hero">
+ <div class="tag" id="tag">INTELLIGENT PHARMACEUTICAL MANAGEMENT</div>
+ <h1 id="heading">Your Pharmaceutical Company,<br><span>Powered by AI.</span></h1>
+ <p id="intro">A unified management platform connecting research, quality assurance and business intelligence.</p>
+ <div class="actions">
+  <button class="primary" onclick="document.getElementById('agents').scrollIntoView({behavior:'smooth'})" id="explore">Explore AI Agents</button>
+  <button class="secondary" onclick="document.getElementById('assistant').scrollIntoView({behavior:'smooth'})" id="ask">Open AI Assistant</button>
+ </div>
+</section>
+<h2 class="section-title" id="overview">Company Overview</h2>
+<section class="grid">
+ <div class="panel"><div id="m1">Products</div><div class="metric">03</div><p id="d1">Registered products</p></div>
+ <div class="panel"><div id="m2">Inventory</div><div class="metric">05</div><p id="d2">Inventory records</p></div>
+ <div class="panel"><div id="m3">Suppliers</div><div class="metric">03</div><p id="d3">Registered suppliers</p></div>
+ <div class="panel"><div id="m4">AI Agents</div><div class="metric">04</div><p id="d4">Management departments</p></div>
+</section>
+<h2 class="section-title" id="agents">Our AI Agents</h2>
+<section class="agents">
+ <div class="panel agent"><div class="agent-icon">🧠</div><h3>AI Manager</h3><p id="a1">Coordinates requests and prepares executive reports.</p><div class="status">● Demo</div></div>
+ <div class="panel agent"><div class="agent-icon">🔬</div><h3>R&D Agent</h3><p id="a2">Prepares preliminary research summaries.</p><div class="status">● Demo</div></div>
+ <div class="panel agent"><div class="agent-icon">🛡️</div><h3>QA Agent</h3><p id="a3">Reviews documents and identifies potential gaps.</p><div class="status">● Demo</div></div>
+ <div class="panel agent"><div class="agent-icon">📊</div><h3>Business Agent</h3><p id="a4">Analyzes inventory and supply-chain risks.</p><div class="status">● Demo</div></div>
+</section>
+<h2 class="section-title" id="assistant">AI Assistant</h2>
+<section class="panel chat">
+ <p id="chatIntro">Send a demo message to PharmaSmart AI.</p>
+ <div class="chatbox" id="answer">Welcome! This is the PharmaSmart AI demo interface. Live AI is not connected yet.</div>
+ <div class="chatrow">
+  <input id="message" placeholder="Type your request...">
+  <button class="primary" onclick="sendMessage()" id="send">Send</button>
+ </div>
+ <p id="notice">Demo mode only — no live AI connection.</p>
+</section>
+<footer>PharmaSmart AI © 2026 · Human review required</footer>
+</main>
+<script>
+let fa=false;
+function toggleLang(){
+ fa=!fa;
+ document.documentElement.lang=fa?'fa':'en';
+ document.documentElement.dir=fa?'rtl':'ltr';
+ document.getElementById('langBtn').textContent=fa?'English':'فارسی';
+ const t={
+ tag:['مدیریت هوشمند داروسازی','INTELLIGENT PHARMACEUTICAL MANAGEMENT'],
+ heading:['شرکت داروسازی شما،<br><span>با قدرت هوش مصنوعی.</span>','Your Pharmaceutical Company,<br><span>Powered by AI.</span>'],
+ intro:['سامانه‌ای یکپارچه برای پژوهش، تضمین کیفیت و مدیریت کسب‌وکار.','A unified management platform connecting research, quality assurance and business intelligence.'],
+ explore:['مشاهده ایجنت‌ها','Explore AI Agents'],ask:['دستیار هوشمند','Open AI Assistant'],
+ overview:['نمای کلی شرکت','Company Overview'],
+ m1:['محصولات','Products'],m2:['موجودی','Inventory'],m3:['تأمین‌کنندگان','Suppliers'],m4:['ایجنت‌های هوشمند','AI Agents'],
+ d1:['محصول ثبت‌شده','Registered products'],d2:['رکورد موجودی','Inventory records'],d3:['تأمین‌کننده ثبت‌شده','Registered suppliers'],d4:['بخش مدیریتی','Management departments'],
+ agents:['ایجنت‌های هوشمند ما','Our AI Agents'],
+ a1:['هماهنگی درخواست‌ها و تهیه گزارش مدیریتی.','Coordinates requests and prepares executive reports.'],
+ a2:['تهیه خلاصه‌های پژوهشی مقدماتی.','Prepares preliminary research summaries.'],
+ a3:['بازبینی اسناد و شناسایی نواقص احتمالی.','Reviews documents and identifies potential gaps.'],
+ a4:['تحلیل موجودی و ریسک زنجیره تأمین.','Analyzes inventory and supply-chain risks.'],
+ assistant:['دستیار هوش مصنوعی','AI Assistant'],
+ chatIntro:['یک پیام آزمایشی برای رابط PharmaSmart AI بفرست.','Send a demo message to PharmaSmart AI.'],
+ send:['ارسال','Send'],
+ notice:['حالت آزمایشی؛ اتصال زنده هوش مصنوعی هنوز تنظیم نشده است.','Demo mode only — no live AI connection.']
+ };
+ Object.keys(t).forEach(k=>{let e=document.getElementById(k);if(e)e.innerHTML=t[k][fa?0:1]});
+ document.getElementById('message').placeholder=fa?'درخواست خود را بنویسید...':'Type your request...';
+ document.getElementById('answer').textContent=fa?'سلام! رابط آزمایشی PharmaSmart AI آماده است. اتصال زنده هوش مصنوعی هنوز راه‌اندازی نشده است.':'Welcome! This is the PharmaSmart AI demo interface. Live AI is not connected yet.';
+}
+function sendMessage(){
+ const v=document.getElementById('message').value.trim();
+ if(!v)return;
+ document.getElementById('answer').textContent=(fa?'درخواست آزمایشی شما: ':'Demo request: ')+v+' — '+(fa?'برای پاسخ واقعی باید اتصال امن به n8n و هوش مصنوعی برقرار شود.':'A secure connection to n8n and an AI model is required for a live response.');
+ document.getElementById('message').value='';
+}
+</script>
+</body>
+</html>
